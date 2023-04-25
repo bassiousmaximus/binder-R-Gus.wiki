@@ -41,8 +41,21 @@ Phyloseq is a "wrapper program" that makes the statistical analysis and visualiz
 
 ```{R, !, cache=TRUE}
 list.files()
-```
 
+```
+To start, let's activate our libraries or internally running program environments:
+
+```{R, !, cache=TRUE}
+library(phyloseq); packageVersion("phyloseq")
+library(ggplot2); packageVersion("ggplot2")
+library(vegan)
+library(dplyr)
+library(scales)
+library(grid)
+library(reshape2)
+library(phyloseq)
+require(parallel)
+```
 Next we will generate a "phyloseq object" which is a special data object containing all the information on the three previously mentioned input files along with metadata, organized in such a matter that phyloseq can work with easily <br />
 
 this is done by importing data from files to R as variables:
