@@ -208,180 +208,66 @@ v) Gold mine for very specific hypothesis generation and testing, as we'll furth
 
 
 
-## 4. BLAST: The most universal tool in bioinformatics 🚧
+## 4. Beta-Diversity
 
 
 <details>
-<summary> Command line BLAST! </summary>
+<summary> Beta diversity in microbial community studies </summary>
 <br>
-Explore the contents of the BLAST directory. 
+From Chat GPT:
+Beta diversity is a term used in microbial ecology to describe the variation in microbial communities across different habitats or environments. It represents the degree of dissimilarity or turnover in microbial species composition between different samples or locations.
+
+More specifically, beta diversity measures the difference in microbial community structure and composition between different environmental conditions, such as differences in soil types, temperature, pH, and nutrient availability. It can be quantified using various statistical methods, such as Bray-Curtis dissimilarity, Jaccard index, or UniFrac distance, to name a few.
+
+Beta diversity plays an important role in understanding the ecological and evolutionary processes that drive microbial diversity and ecosystem functioning. By characterizing the variation in microbial communities across different habitats, researchers can gain insights into how microbial species interact with each other and with their environment, and how they respond to environmental change. 
 <br><br>
 
-to enter the directory, type the following command.
+First, we must generate a "distance matrix". 
+
+The most commonly used distance in Microbial Ecology is called a Bray-Curtis dissimilarity.
+*From ChatGPT:*
+The calculation of Bray-Curtis dissimilarity involves comparing the relative abundance of each microbial species in two communities. The Bray-Curtis dissimilarity index ranges from 0 to 1, with 0 indicating that the two communities have identical species composition, and 1 indicating that the two communities have no shared species.
+
+The formula for calculating Bray-Curtis dissimilarity is as follows:
+
+BC = 1 - 2*(sum(min(a,b))/sum(a+b))
+
+where a and b are the abundance of a particular microbial species in each community, and sum(a+b) is the total abundance of that species in both communities.
+
+Bray-Curtis dissimilarity is useful for identifying the key microbial taxa that differ between two communities and can help researchers to understand the factors driving microbial community composition and diversity.
+
+PCoA uses a mathematical algorithm to transform the distance matrix into a two- or three-dimensional plot, where each point represents a sample, and the distance between points reflects the degree of similarity or dissimilarity between microbial communities. The first axis (PC1) of the plot captures the largest amount of variation between samples, and each subsequent axis captures progressively smaller amounts of variation.
+
+n PCoA, the Bray-Curtis dissimilarity matrix is used to calculate the distance between each pair of microbial communities, and the resulting distance values are used to plot the samples in a multi-dimensional space. By doing so, the PCoA plot reveals the overall patterns of variation in microbial community composition across different samples or environmental conditions.
+
+
+In Phyloseq, we simply used the command ordinate() on our phyloseq object "ps", with specifications for the desired ordination type and distance matrix wanted: 
 ```{!, cache=TRUE}
-ls
-cd BLAST
-ls
+
+data_pcoa <- ordinate(ps, method = "PCoA", distance = "bray")
+data_pcoa
+
 ```
 
-In this directory you will see two other directories titled "Genome" and "Metagenome" and a single document containing a recA nucleic acid sequence. <br />
-
-To have a look at the recA.fasta file try this:
-
-```{!}
-less recA.fasta
-```
-Note: press the lowercase letter "q" on your keyboard to exit the "less" view...
-
-We will look for this gene in the genome and metagenome stored in the other folders!<br />
-So, lets place a copy of this file (recA.fasta) into each one of those directories as follows:
-
-```{!}
-cp recA.fasta Genome
-cp recA.fasta Metagenome
-```
-# Using BLAST to find a gene within a Genome
-Now, navigate into the **Genome** directory to BLAST the recA gene against a complete genome: 
-
-```{!}
-cd Genome
-ls
-```
-You should see two files here: "bin40.fasta", a genome of a Gamma-proteobacterium that is a marine Sponge symbiont  :ocean: :microbe: , and "recA.fasta" which we copied over in the last step!<br />
-
-Now, build a BLAST database:
-
-```{!}
-makeblastdb -in bin40.fasta -dbtype nucl -out Gdb -max_file_sz 100000000 -parse_seqids
-```
--That was fast!<br />
-
-Let's have a look at the output: <br />
-```{!}
-ls
-```
-Note that the "database" is split into different files that all start with "Gdb."
-
-Next, we can finally execute the BLAST command! <br />
-(which blast algorithm and why?)... <br />
-
-Also, this is you most complex command thus far. What do you think the options mean?
-
-```{!}
-tblastx -query recA.fasta -db Gdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out GBlast_RecA.txt
-```
-The output is stored here: GBlast_RecA.txt <br />
-
-Let's have a look:
-```{!}
-ls
-less GBlast_RecA.txt
-```
-Note: pressing lowecase "q" will get you out of view mode.
-
-To interpret the output, we have to recall this: <br />
-
-qseqid sseqid qlen length **pident** **evalue** bitscore qstart qend sstart send<br />
-
-which matches to this:
-MG194538.1 gb|MPMQ01000015.1| 618 206 **76.214 1.98e-96** 346 1 618 24238 2362<br />
-
-**Final interpretation**: A RecA homologue is present in this genome!<br />
-
-
-# Using BLAST to find a gene within a Metagenome <br />
-
-Let's go back to the home directory with:
-
-```{!}
-cd 
-```
-Look around [ie: "list" (ls) the contents]:
-```{!}
-ls
-```
-Now, navigate into the **Metagenome** directory to within the BLAST directory as before: <br />
-
-Can be done in one step: 
-
-```{!}
-cd BLAST/Metagenome/
-```
-
-or two steps:
-
-```{!}
-cd BLAST
-cd Metagenome
-```
-
-List the contents:
-```{!}
-ls
-```
-You should see two files here: "ChickenGutMG.fasta", sequences for all the DNA collected from chicken ceca, and "recA.fasta" which we copied over earlier! :chicken: <br />
-
-Now, build a BLAST database, as before:<br />
-
-Note: Keep in mind what changes below (input file name & your db's prefix):
-
-```{!}
-makeblastdb -in ChickenGutMG.fasta -dbtype nucl -out MGdb -max_file_sz 100000000 -parse_seqids
-```
-
--That was fast! (It almost always is, else, why use a computer... lol) <br />
-
-Please note we that, for human-reader purposes, we changed the db's to MGdb for "MetaGenome". <br />
-
-have a look:
-```{!}
-ls
-```
-
-Moving on to the alignment(s):<br />
-
-Take a second to understand what's changed this time around...
-
-```{!}
-tblastx -query recA.fasta -db MGdb -evalue 1e-60 -max_target_seqs 50 -outfmt "6 qseqid sseqid qlen length pident evalue bitscore qstart qend sstart send" -out MGBlast_RecA.txt
-```
-Cool! - do we see an output file?:
-
-```{!}
-ls
-```
-There it is!<br />
-
-Let's have a inside look:
-
-```{!}
-less MGBlast_RecA.txt
-```
-
-How many homologues do we have significant alignments against?<br />
-
-Given that we are working with a metagenome, does this result make sense?<br />
-
-Note: press "q" to exit view mode. <br />
-
-Clear your screen if you haven't already...
-
-```{!}
-clear
-```
-And... remember, all of your activity during the session is stored and may be accessed as follows:
+Having a look at the new "data_pcoa" variable we the following". <br />
 
 
 ```{!}
-history
+data_pcoa
 ```
-and cleared again...
 
+Now we will plot this ordination in two-dimensional space: 
 ```{!}
-clear
+plot_ordination(
+  physeq = ps,
+  ordination = data_pcoa,
+  color = "Section",
+  label="unique_id",
+  shape= "Group",
+  title = "MICR3900_SoilMicrobiome"
+) + geom_point(size = 6) +
+  theme_bw()
 ```
-
-**Final interpretation**: A RecA homologues are present in this metagenome!<br />
 
 
 
