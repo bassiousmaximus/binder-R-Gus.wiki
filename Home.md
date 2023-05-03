@@ -237,6 +237,9 @@ phylum_colors <- c(
   "#8569D5", "#5E738F","#D1A33D", "#8A7C64", "#599861","#CBD588", "#5F7FC7", "orange","#DA5724", "#508578", "#CD9BCD",
   "#AD6F3B", "#673770","#D14285", "#652926", "#C84248"
 )
+```
+and plotting:
+```{!, cache=TRUE}
 ggplot(barplot, aes(x=Sect_Group, y = Abundance, fill = Class)) + 
   
   geom_bar(stat = "identity") +
@@ -249,7 +252,16 @@ ggplot(barplot, aes(x=Sect_Group, y = Abundance, fill = Class)) +
   ggtitle("MICR3900 Soil Samples") 
 
 ```
+other methods:
+```{!, cache=TRUE}
+ devtools::install_github('schuyler-smith/phylosmith')
+ library(phylosmith)
+ library(dendextend)
+ map
+ abundance_heatmap(ps, classification = 'Phylum',
+                   treatment = "Sect_Group", transformation = 'log2')
 
+```
 AGAIN, beta-diversity measures the difference in microbial community structure and composition between different environmental conditions, such as differences in soil types, temperature, pH, and nutrient availability. To quantify it, we use various statistical methods, such as Bray-Curtis dissimilarity, Jaccard index, or UniFrac distance, to name a few.
 
 <br><br>
@@ -322,7 +334,7 @@ v) Multivariate statistical methods, like PCoA, help reduce the distance matrix 
 </pre>
 </details>
 
-## 5. Phylogenomics: Exploring evolutionary relationships of organisms 🚧
+## 5. Network Analysis
 
 
 <details>
