@@ -217,9 +217,44 @@ v) Gold mine for very specific hypothesis generation and testing, as we'll furth
 From Chat GPT:
 Beta diversity is a term used in microbial ecology to describe the variation in microbial communities across different habitats or environments. It represents the degree of dissimilarity or turnover in microbial species composition between different samples or locations.
 
+Beta diversity plays an important role in understanding the ecological and evolutionary processes that drive microbial diversity and ecosystem functioning. By characterizing the variation in microbial communities across different habitats, researchers can gain insights into how microbial species interact with each other and with their environment, and how they respond to environmental change. 
+
+At least one summary from last week shows species (ASV) compositional data across samples. 
+This type of summary, however, is not quantitative:
+
+```{!, cache=TRUE}
+
+barplot <- ps %>%
+  tax_glom(taxrank = "Class") %>% 
+  transform_sample_counts(function(x) {x/sum(x)} ) %>%
+  psmelt() %>% 
+  filter(Abundance > 0.02) %>%  
+  arrange(Class)
+#set colors
+phylum_colors <- c(
+  "#CBD588", "#5F7FC7", "orange","#DA5724", "#508578", "#CD9BCD",
+  "#AD6F3B", "#673770","#D14285", "#652926", "#C84248", 
+  "#8569D5", "#5E738F","#D1A33D", "#8A7C64", "#599861","#CBD588", "#5F7FC7", "orange","#DA5724", "#508578", "#CD9BCD",
+  "#AD6F3B", "#673770","#D14285", "#652926", "#C84248"
+)
+ggplot(barplot, aes(x=Sect_Group, y = Abundance, fill = Class)) + 
+  
+  geom_bar(stat = "identity") +
+  scale_fill_manual(values = phylum_colors) +
+  # Remove x axis title
+  theme(axis.title.x = element_blank()) + 
+  #
+  guides(fill = guide_legend(reverse = TRUE, keywidth = 1, keyheight = 1)) +
+  ylab("ASV Relative Abundance (Class > 2%) \n") +
+  ggtitle("MICR3900 Soil Samples") 
+
+```
+
 More specifically, beta diversity measures the difference in microbial community structure and composition between different environmental conditions, such as differences in soil types, temperature, pH, and nutrient availability. It can be quantified using various statistical methods, such as Bray-Curtis dissimilarity, Jaccard index, or UniFrac distance, to name a few.
 
-Beta diversity plays an important role in understanding the ecological and evolutionary processes that drive microbial diversity and ecosystem functioning. By characterizing the variation in microbial communities across different habitats, researchers can gain insights into how microbial species interact with each other and with their environment, and how they respond to environmental change. 
+
+
+
 <br><br>
 
 First, we must generate a "distance matrix". 
