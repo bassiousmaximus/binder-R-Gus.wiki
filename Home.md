@@ -338,162 +338,22 @@ v) Multivariate statistical methods, like PCoA, help reduce the distance matrix 
 
 
 <details>
-<summary> Let's start your first phylogenomic tree! </summary>
+<summary> Let's play with co-occurrence networks </summary>
 <br>
-Please check if your binder instance is still responsive.<br />
--If it is: great! <br />
--If not: start a new one now by scrolling up and clicking on the Binder icon.<br />
+From ChatGPT:
+Co-occurrence network analysis is a type of network analysis that is used to identify and visualize the patterns of co-occurrence of various items or entities. In this type of analysis, a network is constructed by linking together items or entities that co-occur frequently in a given set of data.
 
-Whether you re-starting binder or not, let's got to our home directory with the following command:
-
-```{!, cache=TRUE}
-cd
-```
-List the files here and you will see a folder titled "Phylogenomics". <br />
-
-Let's "change directories" (cd) into as follows and then lists its contents:
+The basic idea is to represent each item as a node in the network and to connect pairs of nodes with edges when they co-occur in the same context. The strength of the connection between two nodes is often determined by a measure of co-occurrence frequency, such as the number of times the two items co-occur within a given set of data.
 
 ```{!, cache=TRUE}
-cd Phylogenomics/
-ls
+ GPr  = transform_sample_counts(ps, function(x) x / sum(x) )
+ GPfr = filter_taxa(GPr, function(x) mean(x) > 1e-3, TRUE)
+ig <- make_network(GPfr, max.dist=0.6, type="taxa")
+plot_network(ig, GPfr,
+            # label="taxa",
+             shape= "Group",
+             title = "MICR3900_SoilMicrobiome_Network")
 ```
-Here, you'll find two directories titled: "Known_Genomes" and "Unknowns_Genomes" <br />
-
-Note: "Known" or "unknown" refers to the taxonomic affiliation of each genome within each library.<br />
-
-# Constructing a phylogenomic tree comprised of genomes with known taxonomic assignments <br />
-
-Let's move into the Known_Genomes directory and list contents:
-
-```{!, cache=TRUE}
-cd Known_Genomes
-ls
-```
-Each file with a with a .fasta "extension" (last part of its name) is a metagenome amplified genome (random assortment from Sponge and Chicken Gut microbiomes). <br />
-
-The files ending with .txt extension are just a list of all the names of all the genomes in this directory and all the genomes of this directory + 1 unknown (we will transfer that genome in later....).  <br />
-
-Check for yourself!:
-```{!, cache=TRUE}
-less fasta_names.txt
-```
-Exit view mode with "q".<br />
-
-```{!, cache=TRUE}
-less fasta_names2.txt
-```
-Exit view mode with "q".<br />
-
-These text files listing the names of the genome files are required by GToTree...<br />
-
-Let's make sure GToTree is running well here by having a look at it's help page: 
-
-```{!, cache=TRUE}
-GToTree -h
-```
-Note: GToTree can do way more than what we will make it do here!<br />
-Read all GToTree details in its official release publication here: https://academic.oup.com/bioinformatics/article/35/20/4162/5378708 <br />
-
-This shows us that, basically, there are "required" and "mandatory" inputs to run GToTree.<br />
-i) You must give GToTree the names of files with genome sequences or access numbers to genome sequences in a database.<br />
-ii) You must give GToTree a set of targets (in the form of HMM or hidden Markov models): these can be taxonomically specific: <br />Actinobacteria, Gammaproteobacteria; broad: Bacteria, Archaea, or as broad as possible: Universal. <br />
-
-Let's have a look at these "HMMs" to see what I mean:
-
-```{!, cache=TRUE}
-gtt-hmms
-```
-
-Thus, for this second mandatory input, we will use "Bacteria.hmm". <br />
-
-Now, there are many optional inputs. We will use a single one "-o " which lets our output (results) be stored in a new directory that we get to name. 
-
-Here is the command to finally generate a phylogenomic tree of all the genomes in this directory: <br />
-
-```{!, cache=TRUE}
-GToTree -f fasta_names.txt -H Bacteria -o PhyloGenTree
-```
-Watch it run (~7 mins) 😃 💻 ! <br />
-
-Done?<br />
-
-If we list items in the directory, we should see a new directory storing our GToTree results. <br />
-```{!, cache=TRUE}
-ls
-```
-
-Change directory to "PhyloGenTree" and list items there:
-
-```{!, cache=TRUE}
-cd PhyloGenTree
-ls
-```
-This is our phylogenomic tree: PhyloGenTree.tre <br />
-
-Next, click on the folder icon in the left panel of the binder screen and nagivate to the Phylogenomics/Known_Genomes/PhyloGenTree directory. There you will find our tree file: PhyloGenTree.tre. Right click on it and select download to an easily accessible place in your computer (eg: Desktop). <br />
-
-Now copy and paste the following link to your browser: https://itol.embl.de/upload.cgi<br />
-Under "Tree file:", click "Choose File". Navigate to where the PhyloGenTree.tre file was downloaded in your computer (eg: the Desktop in my case). <br />
-
-Select the PhyloGenTree.tre file, once back on the upload page, select "Upload". <br />
-
-Modify the tree aesthetics to your needs/liking!: Here we may want to color the branches as a function of taxonomic clade <br />
-When ready, go to the "Export" tab, select your file format (SGV, pdf, etc), and, FINALLY, click export. <br />
-
-Congrats- you've made a phylogenomic tree from scratch! 👍🏽 💻 🧬 !!!! <br />
-
-
-# Placing an unknown genome into our phylogenomic to infer taxonomy of the unknown <br />
-
-Let's move directly from here to the Unknown_Genomes folder and lists its contents: 
-
-```{!, cache=TRUE}
-cd /home/jovyan/Phylogenomics/Unknowns_Genomes/
-ls
-```
--if you got lost here, you can also arrive by going to the home directory first, as follows:
-
-```{!, cache=TRUE}
-cd
-cd Phylogenomics/Unknowns_Genomes/
-ls
-```
-
-The following: "Unknown1.fasta  Unknown2.fasta  Unknown3.fasta  Unknown4.fasta  Unknown5.fasta" are all genomes with unknown taxonomic assignments. 
-
-Next, we will copy (cp) one of these to the Known_Genomes directory from here as follows:
-
-```{!, cache=TRUE}
-cp Unknown5.fasta ~/Phylogenomics/Known_Genomes/ 
-```
-
-Let's change directories back to "Known_Genomes" and confirm that we have a copy of Unknown5.fasta there!
-```{!, cache=TRUE}
-cd ~/Phylogenomics/Known_Genomes/
-```
-There it is! - We are ready to re-run GToTree. This time we give it "fasta_names2.txt", which also includes Unknown5.fasta) as the required list of genomes we want treed. The other required option will remain the same "-H Bacteria". Why?. Lastly, we will have GToTree direct our output (results) to another new folder in this directory that we'll call "PhyloGenTree_Unknown5"<br />
-
-Here it goes!: <br />
-
-```{!, cache=TRUE}
-GToTree -f fasta_names2.txt -H Bacteria -o PhyloGenTree_Unknown5
-```
-Watch it run AGAIN (~7 mins) 😃 💻 ! (doesn't get old to me lol).  <br />
-
-Done?<br />
-
-As before, if we list items in the directory, we should see a new directory storing our GToTree results. <br />
-```{!, cache=TRUE}
-ls
-```
-
-Change directory to "PhyloGenTree_Unknown5" and list items there:
-
-```{!, cache=TRUE}
-cd PhyloGenTree
-ls
-```
-This is our phylogenomic tree: PhyloGenTree_Unknown5.tre <br />
 
 Now: Follow the same steps as above: <br />
 i) download PhyloGenTree_Unknown5.tre from the binder to your computer. <br />
