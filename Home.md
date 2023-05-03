@@ -250,10 +250,7 @@ ggplot(barplot, aes(x=Sect_Group, y = Abundance, fill = Class)) +
 
 ```
 
-More specifically, beta diversity measures the difference in microbial community structure and composition between different environmental conditions, such as differences in soil types, temperature, pH, and nutrient availability. It can be quantified using various statistical methods, such as Bray-Curtis dissimilarity, Jaccard index, or UniFrac distance, to name a few.
-
-
-
+AGAIN, beta-diversity measures the difference in microbial community structure and composition between different environmental conditions, such as differences in soil types, temperature, pH, and nutrient availability. To quantify it, we use various statistical methods, such as Bray-Curtis dissimilarity, Jaccard index, or UniFrac distance, to name a few.
 
 <br><br>
 
@@ -270,6 +267,12 @@ BC = 1 - 2*(sum(min(a,b))/sum(a+b))
 where a and b are the abundance of a particular microbial species in each community, and sum(a+b) is the total abundance of that species in both communities.
 
 Bray-Curtis dissimilarity is useful for identifying the key microbial taxa that differ between two communities and can help researchers to understand the factors driving microbial community composition and diversity.
+```{!, cache=TRUE}
+bray = distance(ps, method="bray", type="samples")
+bray
+```
+The distance matrix is useless for human to read :(
+However, multivariate statistics can help :)
 
 PCoA uses a mathematical algorithm to transform the distance matrix into a two- or three-dimensional plot, where each point represents a sample, and the distance between points reflects the degree of similarity or dissimilarity between microbial communities. The first axis (PC1) of the plot captures the largest amount of variation between samples, and each subsequent axis captures progressively smaller amounts of variation.
 
@@ -303,15 +306,16 @@ plot_ordination(
 ) + geom_point(size = 6) +
   theme_bw()
 ```
+Each axis is labeled with the amount of VARIANCE OF THE TOTAL DATASET THAT THEY EXPLAIN. This allows us to see sample clusters as very similar in composition and structure!
 
 
 
 # Takehome points: <br />
-i) Blast is easy to use in a command line format!<br />
-ii) Just make a db and execute the command. <br />
-iii) Today we only BLASTed a single gene but this can also be done with a library of genes. This is particularly useful when the query sequences are gene markers for known functions/metabolism (eg: methanogenesis, photosynthesis, antimicrobial resistance, etc.)! <br />
-iv) Your custom db can be anything you want.<br />
-v) Gold mine for very specific hypothesis generation and testing, as we'll further discuss briefly. <br />
+i) Beta diversity compares the relative abundance of microbial species across samples<br />
+ii) Not easy to quantify with the naked eye (many species, many samples) <br />
+iii) A distance matrix gives us a weighted summary of all possible comparisons of beta diversity observations <br />
+iv) A distance matrix is still hard to interpret <br />
+v) Multivariate statistical methods, like PCoA, help reduce the distance matrix to two dimensional point that can easily be plotted and understood! <br />
 
 
 
