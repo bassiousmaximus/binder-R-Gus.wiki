@@ -2,7 +2,7 @@
 ## California State University, Los Angeles <br />
 Department of Biological Sciences <br />
 Applied and Environmental Microbiology MICR3900-02,03 <br />
-Spring 2023, Professors Ramírez and Xu <br />
+Spring 2024, Professor Ramírez <br />
 
 Welcome to the **MICR3900 Bioinformatics Wikipage**!
 ## Soil Microbiome Analysis in R:<br />
@@ -26,7 +26,7 @@ Brief Intro to Soil Microbiome Analysis in R: <br />
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/bassiousmaximus/binder-R-Gus/HEAD)
 
-As, before to enter a fully-functional unix environment, just click on the launch binder icon above!  <br /> -fyi: it may take a few mins to load. WHEN LOADED, CLICK ON THE RSTUDIO ICON UNDER THE NOTEBOOK TAB to access a fully functional R environment<br />
+To enter a fully-functional unix environment, just click on the launch binder icon above!  <br /> -fyi: it may take a few mins to load. WHEN LOADED, CLICK ON THE RSTUDIO ICON UNDER THE NOTEBOOK TAB to access a fully functional R environment<br />
 This environment contains all the necessary program and files for today's MIC3900 lab tutorial, rapidly delivering cloud-based computing to your fingertips 🦠🧬👨‍💻!
 
 ## 1. Data upload to R and generation of a phyloseq
