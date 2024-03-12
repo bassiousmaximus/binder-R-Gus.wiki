@@ -1,6 +1,6 @@
 
 ## California State University, Los Angeles <br />
-Professor Ramírez <br />
+Professor Ramírez, Gustavo A. <br />
 Department of Biological Sciences <br />
 Applied and Environmental Microbiology MICR3900-02,03 <br />
 Spring 2024 <br />
