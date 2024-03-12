@@ -1,8 +1,9 @@
 
 ## California State University, Los Angeles <br />
+Professor Ramírez <br />
 Department of Biological Sciences <br />
 Applied and Environmental Microbiology MICR3900-02,03 <br />
-Spring 2024, Professor Ramírez <br />
+Spring 2024 <br />
 
 Welcome to the **MICR3900 Bioinformatics Wikipage**!
 ## Soil Microbiome Analysis in R:<br />
