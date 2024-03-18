@@ -30,6 +30,20 @@ Brief Intro to Soil Microbiome Analysis in R: <br />
 To enter a fully-functional unix environment, just click on the launch binder icon above!  <br /> -fyi: it may take a few mins to load. WHEN LOADED, CLICK ON THE RSTUDIO ICON UNDER THE NOTEBOOK TAB to access a fully functional R environment<br />
 This environment contains all the necessary program and files for today's MIC3900 lab tutorial, rapidly delivering cloud-based computing to your fingertips 🦠🧬👨‍💻!
 
+## 0.1. Exploring sequence data formats: fastq and fasta files!
+
+<details>
+<summary> Fastq & Fasta </summary>
+<br>
+What is the difference here?
+<br><br>
+Blah blah These files have been pre-uploaded to our environment. We can confirm this by listing the contents of our home directory in this R session as follows:<br> 
+
+```{!}
+list.files()
+
+```
+
 ## 1. Data upload to R and generation of a phyloseq
 
 
