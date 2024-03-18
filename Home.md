@@ -30,6 +30,15 @@ Brief Intro to Soil Microbiome Analysis in R: <br />
 To enter a fully-functional unix environment, just click on the launch binder icon above!  <br /> -fyi: it may take a few mins to load. WHEN LOADED, CLICK ON THE RSTUDIO ICON UNDER THE NOTEBOOK TAB to access a fully functional R environment<br />
 This environment contains all the necessary program and files for today's MIC3900 lab tutorial, rapidly delivering cloud-based computing to your fingertips 🦠🧬👨‍💻!
 
+Before performing any analyses, we must learn to work with files... 
+When the environment above loads, click on the RStudio icon.
+
+Following that you will enter the "terminal" pane...
+
+```{}
+ls
+```
+
 ## 1. Data upload to R and generation of a phyloseq
 
 
